@@ -406,6 +406,15 @@ document.getElementById('searchInput').addEventListener('input', e=>{
   render();
 });
 
+const initPref = new URLSearchParams(location.search).get('pref');
+if(initPref){
+  const hit = VIDEOS.find(v=>v.pref===initPref);
+  if(hit){
+    activeRegion = hit.region;
+    activePref = initPref;
+    document.querySelectorAll('.region-chip').forEach(c=>c.classList.toggle('active', c.dataset.region===activeRegion));
+  }
+}
 renderPrefRow();
 render();
 </script>
